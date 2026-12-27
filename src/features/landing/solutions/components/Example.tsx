@@ -11,8 +11,8 @@ export function Example({ item }: { item: Solution }) {
       viewport={{ once: true }}
       className="mx-auto mt-6 sm:mt-9 grid max-w-4xl items-center gap-6 rounded-3xl border border-white/10 bg-background/50 p-5 text-left shadow-2xl shadow-black/10 sm:p-8 md:grid-cols-2 md:gap-10"
     >
-      <div className="flex items-center gap-3 sm:gap-5">
-        <div className="relative grid size-12 sm:size-24 shrink-0 place-items-center rounded-full bg-primary/10 text-success">
+      <div className="flex flex-col items-center gap-3 text-center sm:gap-5 md:flex-row md:text-left">
+        <div className="relative grid size-16 sm:size-24 shrink-0 place-items-center rounded-full bg-primary/10 text-success">
           {metric && (
             <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 -rotate-90 fill-none stroke-current stroke-[4]">
               <circle cx="50" cy="50" r="47" opacity="0.16" />

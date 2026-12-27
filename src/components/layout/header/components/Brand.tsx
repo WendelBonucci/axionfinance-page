@@ -10,7 +10,7 @@ export function Brand() {
     <SectionLink href="#inicio" className="group flex items-center gap-2 text-base sm:text-xl font-bold tracking-tight">
       <Image alt="" className={iconClass} src="/icon.svg" width={32} height={32} unoptimized />
       <span className={titleClass}>
-        Axion<span className="max-[440px]:sr-only font-normal text-muted-foreground group-hover:text-foreground"> Finance</span>
+        Axion<span className="max-[350px]:sr-only font-normal text-muted-foreground group-hover:text-foreground"> Finance</span>
       </span>
     </SectionLink>
   );

@@ -8,11 +8,13 @@ type SectionLinkProps = {
   className: string;
   children: ReactNode;
   current?: boolean;
+  onSelect?: () => void;
 };
 
-export function SectionLink({ href, className, current, children }: SectionLinkProps) {
+export function SectionLink({ href, className, current, onSelect, children }: SectionLinkProps) {
   // O Next faz a rolagem da seção, mas mantém o foco no link de origem.
   function focusSection() {
+    onSelect?.();
     document.getElementById(href.slice(1))?.focus({ preventScroll: true });
   }
 
