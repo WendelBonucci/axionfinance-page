@@ -1,5 +1,5 @@
-import { Brand } from "@/components/header/Brand";
-import { Header } from "@/components/header/Header";
+import { Brand } from "@/components/layout/header/components/Brand";
+import { Header } from "@/components/layout/header/Header";
 import { Features } from "@/features/landing/Features";
 import { Hero } from "@/features/landing/Hero";
 import { Questions } from "@/features/landing/Questions";
