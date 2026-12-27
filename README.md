@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Axion Finance — landing page
 
-## Getting Started
+Página pública em português com Next.js App Router, TypeScript e Tailwind. Os saldos da demonstração são fictícios. A página não consulta contas reais.
 
-First, run the development server:
+## Desenvolvimento
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Com Node 24 e npm, execute `npm ci` e `npm run dev`. Para validar a produção, use `npm run lint`, `npm run build` e `npm start`. O build baixa a fonte Montserrat com next/font e a serve localmente.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Domínios e indexação
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+A origem pública vem de `VERCEL_PROJECT_PRODUCTION_URL`, fornecida pela Vercel. Para mudar o domínio, configure `SITE_URL` com a origem HTTPS completa antes de gerar outro build. Sem essas variáveis a origem é local e a indexação fica desativada. Previews da Vercel recebem noindex. O link do aplicativo é independente e permanece em https://www.axionfinance.ia.br/.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Confira a raiz, /robots.txt, /sitemap.xml e /opengraph-image no domínio publicado. Verifique a tag canonical e o JSON-LD no código-fonte. Meça os Core Web Vitals após a publicação.
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app` reúne as rotas, os metadados de arquivo, a fonte e os tokens da marca.
+- `src/components/header` contém cabeçalho, identidade e navegação. Componentes genéricos ficam em `src/components/ui`.
+- `src/features/landing` contém as seções e a demonstração interativa em `preview`.
+- `src/lib/seo` centraliza endereços, metadados e dados estruturados.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A interface usa Tailwind. O renderizador de imagem social do Next usa estilos próprios para gerar o PNG sem carregar a folha CSS da página.

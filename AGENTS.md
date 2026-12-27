@@ -36,3 +36,11 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Axion Finance — diretrizes permanentes
+
+- Preserve SEO técnico e acessibilidade em todas as alterações. Cada página pública deve ter título, descrição e canonical próprios, um h1, hierarquia semântica e compartilhamento Open Graph e Twitter com imagem e texto alternativo.
+- Centralize a origem pública em src/lib/seo/site.ts. Mantenha o acesso ao aplicativo separado. Não indexe previews. Atualize o sitemap ao criar rotas públicas e valide robots, canonical e JSON-LD no HTML de produção. Use apenas dados verificáveis.
+- Prefira Server Components. Isole interações no menor componente possível. Evite JavaScript e bibliotecas sem uso, reserve dimensões de mídia e respeite a redução de movimento.
+- Use utilitários Tailwind e tokens oficiais do Axion em globals.css. Justifique exceções. Separe componentes por responsabilidade e mantenha TypeScript estrito.
+- Antes de entregar, execute npm run lint e npm run build. Confira navegação por teclado, foco, contraste, telas pequenas, links, imagens e o HTML antes da hidratação.
