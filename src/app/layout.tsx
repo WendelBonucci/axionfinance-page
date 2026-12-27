@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
+import { PageProgress } from "@/components/ui/PageProgress";
 import { siteUrl } from "@/lib/seo/site";
 import "./globals.css";
 
@@ -15,7 +16,10 @@ const montserrat = Montserrat({
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={`dark ${montserrat.variable} motion-safe:scroll-smooth scroll-pt-[calc(6rem+1px)] lg:scroll-pt-[calc(4.75rem+1px)]`}>
-      <body className="bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">{children}</body>
+      <body className="bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
+        <PageProgress />
+        {children}
+      </body>
     </html>
   );
 }

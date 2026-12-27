@@ -16,10 +16,10 @@ export function Header() {
         <Brand />
         <Navigation />
         <div className="flex items-center gap-1 sm:gap-3">
-          <Interprise />
           <Link href={appUrl} className="flex min-h-11 items-center gap-1 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground hover:bg-success sm:px-5 sm:text-sm">
             Entrar <ArrowUpRight aria-hidden size={16} />
           </Link>
+          <Interprise />
         </div>
       </div>
     </header>
