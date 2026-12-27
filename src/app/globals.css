@@ -141,3 +141,47 @@
     outline-offset: 4px;
   }
 }
+
+@layer components {
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 2px;
+    border-radius: 1rem;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .nav-link:is(:hover, :focus-visible, [aria-current])::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link::after {
+      transition: transform 220ms ease;
+    }
+
+    .hero-copy > * {
+      animation: rise 550ms ease-out backwards;
+    }
+
+    .hero-copy > :nth-child(2) {
+      animation-delay: 70ms;
+    }
+    .hero-copy > :nth-child(3) {
+      animation-delay: 140ms;
+    }
+    .hero-copy > :nth-child(4) {
+      animation-delay: 210ms;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+    }
+  }
+}

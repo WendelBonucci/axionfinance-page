@@ -1,7 +1,9 @@
 "use client";
 
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Chart } from "./Chart";
 
 const months = [
@@ -32,15 +34,36 @@ const currency = new Intl.NumberFormat("pt-BR", {
 const previewClass = "min-w-0 scroll-mt-6 rounded-3xl border border-primary/30 bg-linear-to-br from-primary/10 via-card to-card p-4 shadow-[0_0_100px_-20px] shadow-primary/15 sm:p-8";
 
 const monthButtonClass =
-  "cursor-pointer rounded-full min-h-10 px-2.5 sm:px-3 text-xs font-semibold hover:text-success aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-safe:transition-colors";
+  "cursor-pointer rounded-full min-h-10 px-2.5 sm:px-3 text-xs font-semibold aria-[pressed=false]:hover:text-success aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-safe:transition-colors";
 
 export function Preview() {
   const [month, select] = useState(months[2]);
   const balance = month.income - month.expenses;
+  const amount = useRef<HTMLSpanElement>(null);
+  const previous = useRef(0);
+
+  useGSAP(
+    () => {
+      const node = amount.current;
+      const counter = { value: previous.current };
+      previous.current = balance;
+      if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      gsap.to(counter, {
+        value: balance,
+        duration: 0.65,
+        ease: "power2.out",
+        onUpdate() {
+          node.textContent = currency.format(Math.round(counter.value));
+        },
+      });
+    },
+    { dependencies: [balance], revertOnUpdate: true },
+  );
+
   return (
     <section id="demonstracao" tabIndex={-1} aria-label="Demonstração do saldo mensal" className={previewClass}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-medium text-muted-foreground sm:text-sm">Exemplo</p>
+        <p className="text-xs font-medium text-muted-foreground sm:text-sm">Simulação</p>
         <div className="flex rounded-full bg-background p-1">
           {months.map((item) => (
             <button type="button" key={item.label} aria-pressed={item === month} onClick={() => select(item)} className={monthButtonClass}>
@@ -49,10 +72,17 @@ export function Preview() {
           ))}
         </div>
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div>
         <p className="mt-5 text-sm text-muted-foreground">Saldo do mês</p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{currency.format(balance)}</p>
-        <Chart points={[...month.history, balance]} />
+        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+          <span aria-hidden ref={amount}>
+            {currency.format(balance)}
+          </span>
+          <span className="sr-only" aria-live="polite">
+            Saldo de {month.label}: {currency.format(balance)}
+          </span>
+        </p>
+        <Chart key={month.label} currency={currency} points={[...month.history, balance]} />
         <dl className="grid grid-cols-2 gap-2 border-t border-border pt-5">
           {[
             {

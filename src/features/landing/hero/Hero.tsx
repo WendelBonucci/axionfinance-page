@@ -9,8 +9,8 @@ const accessButtonClass =
 
 export function Hero() {
   return (
-    <section aria-labelledby="titulo" className="mx-auto grid max-w-xl items-center gap-9 py-10 sm:gap-12 sm:py-16 lg:max-w-none lg:grid-cols-2 lg:py-24 xl:py-28">
-      <div className="text-center lg:text-left">
+    <section id="inicio" tabIndex={-1} aria-labelledby="titulo" className="mx-auto grid max-w-xl items-center gap-9 py-10 sm:gap-12 sm:py-16 lg:max-w-none lg:grid-cols-2 lg:py-24 xl:py-28">
+      <div className="hero-copy text-center lg:text-left">
         <p className="mb-5 flex items-center justify-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-success sm:text-xs lg:justify-start">
           <span className="size-2 rounded-full bg-primary shadow-[0_0_14px] shadow-primary" />
           Controle financeiro pessoal
