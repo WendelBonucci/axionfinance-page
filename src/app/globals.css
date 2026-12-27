@@ -185,3 +185,42 @@
     }
   }
 }
+
+@layer base {
+  @media (forced-colors: none) {
+    html {
+      scrollbar-color: var(--primary) var(--background);
+    }
+    @supports selector(::-webkit-scrollbar) {
+      html {
+        scrollbar-color: auto;
+      }
+      html::-webkit-scrollbar {
+        width: 12px;
+      }
+      html::-webkit-scrollbar-track {
+        background: var(--background);
+      }
+      html::-webkit-scrollbar-thumb {
+        border: 3px solid var(--background);
+        border-radius: 1rem;
+        background: var(--primary);
+      }
+      html::-webkit-scrollbar-thumb:hover {
+        background: var(--success);
+      }
+    }
+  }
+}
+
+@layer components {
+  .solutions {
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        color-mix(in srgb, var(--primary) 11%, transparent),
+        transparent 68%
+      ),
+      linear-gradient(115deg, #042b29, #06201e 55%, #042b29);
+  }
+}
