@@ -20,10 +20,8 @@ const features = [
 
 export function Features() {
   return (
-    <section id="recursos" className="border-y border-border py-14">
-      <h2 className="text-3xl font-semibold tracking-tight">
-        Seu mês em detalhes
-      </h2>
+    <section id="recursos" tabIndex={-1} className="border-y border-border py-14">
+      <h2 className="text-3xl font-semibold tracking-tight">Seu mês em detalhes</h2>
       <ul className="mt-9 grid gap-8 md:grid-cols-3">
         {features.map(({ Icon, title, text }) => (
           <li key={title}>

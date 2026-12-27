@@ -6,10 +6,7 @@ export const contentType = "image/png";
 
 export default function Image() {
   return new ImageResponse(
-    <div
-      tw="flex flex-col justify-center w-full h-full px-24"
-      style={{ backgroundColor: "#0e0f11", color: "#f1f5f3", fontSize: 100 }}
-    >
+    <div tw="flex flex-col justify-center w-full h-full px-24" style={{ backgroundColor: "#0e0f11", color: "#f1f5f3", fontSize: 100 }}>
       <div tw="flex mb-16" style={{ color: "#50cf89", fontSize: 46 }}>
         {name}
       </div>

@@ -15,8 +15,10 @@ Confira a raiz, /robots.txt, /sitemap.xml e /opengraph-image no domínio publica
 ## Estrutura
 
 - `src/app` reúne as rotas, os metadados de arquivo, a fonte e os tokens da marca.
-- `src/components/header` contém cabeçalho, identidade e navegação. Componentes genéricos ficam em `src/components/ui`.
-- `src/features/landing` contém as seções e a demonstração interativa em `preview`.
+- `src/components/layout` contém o cabeçalho e o rodapé em pastas próprias. Os componentes internos do cabeçalho ficam em `header/components`. Componentes genéricos ficam em `src/components/ui`.
+- `src/features/landing` contém as seções e a demonstração interativa em `hero/components`.
 - `src/lib/seo` centraliza endereços, metadados e dados estruturados.
 
 A interface usa Tailwind. O renderizador de imagem social do Next usa estilos próprios para gerar o PNG sem carregar a folha CSS da página.
+
+O Biome usa até 200 colunas em TSX para manter atributos como `href` e `className` na mesma linha. Execute `npm run format` para aplicar o padrão.

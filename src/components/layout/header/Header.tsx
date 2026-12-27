@@ -1,15 +1,16 @@
-import Link from "next/link";
-import { appUrl } from "@/lib/seo/site";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { SectionLink } from "@/components/ui/SectionLink";
+import { appUrl } from "@/lib/seo/site";
 import { Brand } from "./components/Brand";
 import { Navigation } from "./components/Navigation";
 
 export function Header() {
   return (
-    <header id="inicio" className="border-b border-border">
-      <Link className="sr-only focus:not-sr-only focus:fixed focus:z-10 focus:bg-card focus:p-4"href="#conteudo">
+    <header id="inicio" tabIndex={-1} className="border-b border-border">
+      <SectionLink href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:z-10 focus:bg-card focus:p-4">
         Pular para o conteúdo
-      </Link>
+      </SectionLink>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-1 px-4 pt-3 sm:px-5 md:py-5 lg:px-12">
         <Brand />
         <Navigation />

@@ -14,13 +14,8 @@ const montserrat = Montserrat({
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`dark ${montserrat.variable} motion-safe:scroll-smooth`}
-    >
-      <body className="bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
-        {children}
-      </body>
+    <html lang="pt-BR" className={`dark ${montserrat.variable} motion-safe:scroll-smooth`}>
+      <body className="bg-background font-sans text-foreground antialiased selection:bg-primary selection:text-primary-foreground">{children}</body>
     </html>
   );
 }

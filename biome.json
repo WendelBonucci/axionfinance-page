@@ -35,5 +35,14 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.tsx"],
+      "formatter": {
+        "lineWidth": 200,
+        "attributePosition": "auto"
+      }
+    }
+  ]
 }
