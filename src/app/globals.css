@@ -134,3 +134,10 @@
   --sidebar-border: #303235;
   --sidebar-ring: #38bb75;
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}

@@ -12,12 +12,12 @@ export function Header() {
       >
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-2 px-5 pt-4 sm:py-5 lg:px-12">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-1 px-4 pt-3 sm:px-5 md:py-5 lg:px-12">
         <Brand />
         <Navigation />
         <a
           href={appUrl}
-          className="flex items-center gap-2 rounded-full border border-primary/60 px-4 py-2.5 text-sm font-semibold text-success hover:bg-primary/10"
+          className="flex items-center gap-2 rounded-full border border-primary/60 min-h-11 px-3 py-2 sm:px-5 text-sm font-semibold text-success hover:bg-primary/10"
         >
           Entrar <ArrowUpRight aria-hidden size={17} />
         </a>

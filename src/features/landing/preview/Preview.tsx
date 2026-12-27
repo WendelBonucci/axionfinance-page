@@ -33,12 +33,14 @@ export function Preview() {
   const balance = month.income - month.expenses;
   return (
     <section
+      id="demonstracao"
+      tabIndex={-1}
       aria-label="Demonstração do saldo mensal"
-      className="rounded-3xl border border-primary/30 bg-linear-to-br from-primary/10 via-card to-card p-5 shadow-[0_0_100px_-20px] shadow-primary/15 sm:p-9"
+      className="min-w-0 scroll-mt-6 rounded-3xl border border-primary/30 bg-linear-to-br from-primary/10 via-card to-card p-4 shadow-[0_0_100px_-20px] shadow-primary/15 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium text-muted-foreground">
-          Dados de exemplo
+        <p className="text-xs font-medium text-muted-foreground sm:text-sm">
+          Exemplo
         </p>
         <div className="flex rounded-full bg-background p-1">
           {months.map((item) => (
@@ -47,7 +49,7 @@ export function Preview() {
               key={item.label}
               aria-pressed={item === month}
               onClick={() => select(item)}
-              className="cursor-pointer rounded-full px-3 py-2 text-xs font-semibold hover:text-success aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-safe:transition-colors"
+              className="cursor-pointer rounded-full min-h-10 px-2.5 sm:px-3 text-xs font-semibold hover:text-success aria-pressed:bg-primary aria-pressed:text-primary-foreground motion-safe:transition-colors"
             >
               {item.label}
             </button>
@@ -55,7 +57,7 @@ export function Preview() {
         </div>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <p className="mt-6 text-sm text-muted-foreground">Saldo do mês</p>
+        <p className="mt-5 text-sm text-muted-foreground">Saldo do mês</p>
         <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
           {currency.format(balance)}
         </p>
@@ -80,7 +82,7 @@ export function Preview() {
                 <Icon size={18} aria-hidden className={color} />
                 {label}
               </dt>
-              <dd className="mt-1 text-sm font-semibold tabular-nums sm:text-xl">
+              <dd className="mt-1 text-[clamp(0.75rem,3.6vw,1rem)] font-semibold tabular-nums sm:text-xl">
                 {currency.format(value)}
               </dd>
             </div>

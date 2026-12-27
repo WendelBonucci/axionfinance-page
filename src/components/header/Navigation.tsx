@@ -1,4 +1,5 @@
 const links = [
+  { href: "#demonstracao", label: "Demonstração" },
   { href: "#recursos", label: "Recursos" },
   { href: "#duvidas", label: "Dúvidas" },
 ] as const;
@@ -7,10 +8,14 @@ export function Navigation() {
   return (
     <nav
       aria-label="Principal"
-      className="order-last flex w-full justify-center gap-8 text-sm font-medium text-muted-foreground sm:order-none sm:w-auto"
+      className="order-last flex w-full justify-between gap-2 text-xs font-medium text-muted-foreground sm:justify-center sm:gap-8 sm:text-sm md:order-none md:w-auto"
     >
       {links.map(({ href, label }) => (
-        <a className="py-3 hover:text-primary" key={href} href={href}>
+        <a
+          className="flex min-h-11 items-center hover:text-primary"
+          key={href}
+          href={href}
+        >
           {label}
         </a>
       ))}
